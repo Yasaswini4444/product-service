@@ -3,7 +3,7 @@ package com.ecommerce.product.controller;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import com.ecommerce.product.entity.Product;
 import com.ecommerce.product.service.ProductService;
 
@@ -17,7 +17,7 @@ public class ProductController {
         this.productService = productService;
     }
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
+    public Product createProduct(@Valid @RequestBody Product product) {
         return productService.createProduct(product);
     }
     @GetMapping
@@ -29,7 +29,7 @@ public class ProductController {
         return productService.getProductById(id);
     }
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+    public Product updateProduct(@PathVariable Long id, @Valid @RequestBody Product product) {
         return productService.updateProduct(id, product);
     }
     @DeleteMapping("/{id}")

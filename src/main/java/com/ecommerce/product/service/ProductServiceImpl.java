@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.ecommerce.product.entity.Product;
 import com.ecommerce.product.repository.ProductRepository;
 
+import com.ecommerce.product.exception.ResourceNotFoundException;
 @Service
 public class ProductServiceImpl implements ProductService {
 
@@ -30,7 +31,9 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Product getProductById(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
+        		.orElseThrow(() -> new ResourceNotFoundException(
+        			    "Product not found with id: " + id
+        			));
     }
 
     @Override
