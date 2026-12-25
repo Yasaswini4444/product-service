@@ -51,4 +51,27 @@ public class ProductServiceImpl implements ProductService {
         Product existingProduct = getProductById(id);
         productRepository.delete(existingProduct);
     }
+    public Product updateProductPartially(Long id, Product updatedProduct) {
+
+        Product existingProduct = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        if (updatedProduct.getName() != null) {
+            existingProduct.setName(updatedProduct.getName());
+        }
+
+        if (updatedProduct.getCategory() != null) {
+            existingProduct.setCategory(updatedProduct.getCategory());
+        }
+
+        if (updatedProduct.getPrice() != null) {
+            existingProduct.setPrice(updatedProduct.getPrice());
+        }
+
+        if (updatedProduct.getQuantity() != null) {
+            existingProduct.setQuantity(updatedProduct.getQuantity());
+        }
+
+        return productRepository.save(existingProduct);
+    }
 }

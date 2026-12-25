@@ -15,4 +15,6 @@ public interface ProductService {
     Product updateProduct(Long id, Product product);
 
     void deleteProduct(Long id);
+
+	Product updateProductPartially(Long id, Product product);
 }
